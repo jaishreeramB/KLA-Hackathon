@@ -14,9 +14,9 @@ def hexCoord(x,y,s):
 def is_overlapping(r1, r2,s):
   x1, y1, w1, h1 = r1
   x2, y2, w2, h2 = r2
-  if x1 + w1 +s+s < x2 or x2 + w2 +s+s< x1:
+  if x1 + w1 +s+s+s < x2 or x2 + w2 +s+s+s< x1:
     return False
-  if y1 + h1 +(pow(3,.5)*s)< y2 or y2 + h2+(pow(3,.5)*s) < y1:
+  if y1 + h1 +(pow(3,.5)*s*2)< y2 or y2 + h2+(pow(3,.5)*s*2) < y1:
     return False
   return True
 
