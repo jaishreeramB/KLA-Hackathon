@@ -11,6 +11,41 @@ def hexCoord(x,y,s):
           [x-(s/2.0),y+((pow(3,.5)/2.0)*s)],
           [x-(s/2.0),y-((pow(3,.5)/2.0)*s)]]
     return co
+def is_overlapping(r1, r2,s):
+  x1, y1, w1, h1 = r1
+  x2, y2, w2, h2 = r2
+  if x1 + w1 +s+s < x2 or x2 + w2 +s+s< x1:
+    return False
+  if y1 + h1 +(pow(3,.5)*s)< y2 or y2 + h2+(pow(3,.5)*s) < y1:
+    return False
+  return True
+
+
+def merge_overlapping_rectangles(rects,s):
+  if not rects:
+    return []
+  merged = True
+  while merged:
+    merged = False
+    new_rects = []
+    while rects:
+      current = rects.pop(0)
+      i = 0
+      while i < len(rects):
+        if is_overlapping(current, rects[i],s):
+          other = rects.pop(i)
+          min_x = min(current[0], other[0])
+          min_y = min(current[1], other[1])
+          max_x = max(current[0] + current[2], other[0] + other[2])
+          max_y = max(current[1] + current[3], other[1] + other[3])
+          current = [min_x, min_y, max_x - min_x, max_y - min_y]
+          merged = True
+        else:
+          i += 1
+      new_rects.append(current)
+    rects = new_rects
+
+  return rects
 def overlap(a,s):
     n=len(a)
     p = []
@@ -40,7 +75,7 @@ for i in data:
     hArea = hexArea(s)
     care = list(i["care_areas"])
     care.sort()
-    care = overlap(care, s)
+    care = merge_overlapping_rectangles(care,s)
     for j in care:
         rArea = recArea(j[2], j[3])
         if rArea<=((s**2)*(3**.5)):
